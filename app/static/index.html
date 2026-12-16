@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PyOntoTutor — Ontology-Driven Python ITS</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">OWL 2</div>
+      <div>
+        <h1>PyOntoTutor</h1>
+        <p class="subtitle">Python Control Flow &amp; Functions &bull; Ontology-Driven Intelligent Tutoring System</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <div class="stat-pill" id="learnerLevelPill">Level: NoviceLearner</div>
+      <div class="stat-pill accent" id="pathwayPill">Pathway: StandardPathway</div>
+      <button id="btnResetProgress" class="btn btn-ghost" type="button">Reset Session</button>
+    </div>
+  </header>
+
+  <nav class="mode-tabs" aria-label="Workspace Views">
+    <button class="tab-btn active" data-tab="tutor" type="button">Interactive Tutor</button>
+    <button class="tab-btn" data-tab="analytics" type="button">Mastery &amp; Misconception Analytics</button>
+    <button class="tab-btn" data-tab="ontology" type="button">Live OWL Ontology &amp; SPARQL Inspector</button>
+  </nav>
+
+  <main class="layout">
+    <!-- Left Sidebar: Ontology Curriculum & Mastery -->
+    <aside class="sidebar">
+      <div class="card">
+        <div class="card-header-row">
+          <h2>Overall Mastery</h2>
+          <span id="overallMasteryPct" class="metric-big">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="overallMasteryBar" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <p class="muted small" id="solvedSummary">0 / 18 diagnostic tasks solved</p>
+        <div class="recommendation-box" id="recommendationBox">
+          <span class="rec-label">Adaptive Recommendation</span>
+          <p id="recTopicTitle" class="rec-title">Loading pathway...</p>
+          <p id="recReason" class="muted small"></p>
+          <button id="btnJumpRecommended" class="btn btn-primary btn-sm" type="button">Go to Recommended Topic</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Curriculum Graph (OWL)</h2>
+        <p class="muted small">Ordered by <code>hasPrerequisite</code> dependencies</p>
+        <ul id="topicList" class="topic-list"></ul>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <section class="content">
+      <!-- TAB 1: Interactive Tutor -->
+      <div id="tab-tutor" class="tab-panel active">
+        <div class="card topic-banner">
+          <div class="topic-banner-head">
+            <div>
+              <span id="activeTopicClass" class="badge">ProgrammingTopic</span>
+              <span id="activeTopicDiff" class="badge badge-diff">Beginner</span>
+              <h2 id="activeTopicTitle">Select a Topic</h2>
+            </div>
+            <div id="prereqChips" class="chip-row"></div>
+          </div>
+          <p id="activeTopicSummary" class="concept-summary"></p>
+          <div id="constructTemplates" class="construct-grid"></div>
+        </div>
+
+        <div class="card question-card">
+          <div class="question-head">
+            <div>
+              <span id="itemClassBadge" class="badge badge-item">AssessmentItem</span>
+              <h3 id="itemTitle">Loading question...</h3>
+            </div>
+            <div id="itemDots" class="item-dots" aria-label="Questions in topic"></div>
+          </div>
+
+          <pre class="code-box"><code id="itemCode"></code></pre>
+          <p id="itemPrompt" class="prompt-text"></p>
+
+          <div id="optionsContainer" class="options-grid" role="radiogroup" aria-label="Answer options"></div>
+
+          <div class="action-bar">
+            <button id="btnSubmitAnswer" class="btn btn-primary" type="button" disabled>Submit Answer</button>
+            <button id="btnRequestHint" class="btn btn-secondary" type="button">Request Progressive Hint</button>
+            <button id="btnNextQuestion" class="btn btn-ghost" type="button">Next Task &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Explainable Ontology Feedback & 3-Tier Hint Card -->
+        <div id="feedbackCard" class="card feedback-card hidden">
+          <div class="feedback-head">
+            <h3 id="feedbackTitle">Ontology Feedback</h3>
+            <span id="feedbackBadge" class="badge">Explainable AI</span>
+          </div>
+          <p id="feedbackMessage" class="feedback-message"></p>
+
+          <div id="hintTiersBox" class="hint-tiers hidden">
+            <h4>Step-by-Step Ontology Scaffolding</h4>
+            <ol id="hintStepsList" class="hint-steps"></ol>
+          </div>
+
+          <div id="remediationBox" class="remediation-box hidden"></div>
+
+          <div class="trace-box">
+            <h4>Why this diagnosis? (OWL Reasoning Trace)</h4>
+            <ul id="reasoningTraceList" class="trace-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Mastery & Misconception Analytics -->
+      <div id="tab-analytics" class="tab-panel">
+        <div class="card">
+          <h2>Topic Mastery Breakdown</h2>
+          <p class="muted small">Calculated from diagnostic accuracy, retry count, and OWL mastery thresholds.</p>
+          <div id="analyticsTopicsGrid" class="analytics-grid"></div>
+        </div>
+
+        <div class="card">
+          <h2>Observed Python Misconceptions</h2>
+          <p class="muted small">Detected via distractor-to-OWL <code>Misconception</code> mapping during problem solving.</p>
+          <div id="misconceptionAnalyticsList" class="misc-list"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Live Ontology & SPARQL Explorer -->
+      <div id="tab-ontology" class="tab-panel">
+        <div class="card">
+          <h2>OWL 2 Knowledge Base Summary</h2>
+          <p class="muted small" id="ontoMetaText"></p>
+          <div id="ontoMetricsGrid" class="onto-metrics"></div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3>OWL Classes (Including HermiT Inferred)</h3>
+            <div id="ontoClassesList" class="chip-row"></div>
+          </div>
+          <div class="card">
+            <h3>Object &amp; Data Properties</h3>
+            <div id="ontoPropsList" class="chip-row"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>SPARQL Query Result: Documented Misconceptions</h3>
+          <div id="ontoMiscTableWrap" class="table-wrap"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

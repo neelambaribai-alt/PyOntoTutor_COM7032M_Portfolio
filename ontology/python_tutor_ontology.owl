@@ -1,0 +1,1110 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://yorksj.ac.uk/com7032m/python-its-ontology.owl"
+         xmlns="http://yorksj.ac.uk/com7032m/python-its-ontology.owl#">
+
+<owl:Ontology rdf:about="http://yorksj.ac.uk/com7032m/python-its-ontology.owl"/>
+
+<owl:ObjectProperty rdf:about="#hasPrerequisite">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+  <rdfs:domain rdf:resource="#ProgrammingTopic"/>
+  <rdfs:range rdf:resource="#ProgrammingTopic"/>
+  <owl:inverseOf rdf:resource="#isPrerequisiteOf"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#isPrerequisiteOf">
+  <rdfs:domain rdf:resource="#ProgrammingTopic"/>
+  <rdfs:range rdf:resource="#ProgrammingTopic"/>
+  <owl:inverseOf rdf:resource="#hasPrerequisite"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#coversTopic">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#AssessmentItem"/>
+  <rdfs:range rdf:resource="#ProgrammingTopic"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasDifficulty">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#DomainEntity"/>
+  <rdfs:range rdf:resource="#DifficultyLevel"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#targetsConstruct">
+  <rdfs:domain rdf:resource="#ProgrammingTopic"/>
+  <rdfs:range rdf:resource="#ProgrammingConstruct"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#diagnosesMisconception">
+  <rdfs:domain rdf:resource="#AssessmentItem"/>
+  <rdfs:range rdf:resource="#Misconception"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#isMisconceptionOfTopic">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="#ProgrammingTopic"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasRecommendedHint">
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="#HintStrategy"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#requiresRemediationTopic">
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="#ProgrammingTopic"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#hasTitle">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#DomainEntity"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasDescription">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#DomainEntity"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasConceptSummary">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ProgrammingTopic"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasOrderIndex">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ProgrammingTopic"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasMasteryThreshold">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ProgrammingTopic"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasCodeSnippet">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#AssessmentItem"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasPromptText">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#AssessmentItem"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasExpectedAnswer">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#AssessmentItem"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasOptionsJson">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#AssessmentItem"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasCorrectExplanation">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#AssessmentItem"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasMisconceptionPattern">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasHintStep1">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasHintStep2">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasHintStep3">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasReasoningRule">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasSyntaxTemplate">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ProgrammingConstruct"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#DomainEntity">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ProgrammingTopic">
+  <rdfs:subClassOf rdf:resource="#DomainEntity"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#targetsConstruct"/>
+      <owl:someValuesFrom rdf:resource="#ProgrammingConstruct"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasDifficulty"/>
+      <owl:onClass rdf:resource="#DifficultyLevel"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#ConditionalTopic">
+  <rdfs:subClassOf rdf:resource="#ProgrammingTopic"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LoopTopic">
+  <rdfs:subClassOf rdf:resource="#ProgrammingTopic"/>
+</owl:Class>
+
+<owl:Class rdf:about="#FunctionTopic">
+  <rdfs:subClassOf rdf:resource="#ProgrammingTopic"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ProgrammingConstruct">
+  <rdfs:subClassOf rdf:resource="#DomainEntity"/>
+</owl:Class>
+
+<owl:Class rdf:about="#BranchingConstruct">
+  <rdfs:subClassOf rdf:resource="#ProgrammingConstruct"/>
+</owl:Class>
+
+<owl:Class rdf:about="#IterationConstruct">
+  <rdfs:subClassOf rdf:resource="#ProgrammingConstruct"/>
+</owl:Class>
+
+<owl:Class rdf:about="#FunctionConstruct">
+  <rdfs:subClassOf rdf:resource="#ProgrammingConstruct"/>
+</owl:Class>
+
+<owl:Class rdf:about="#DifficultyLevel">
+  <rdfs:subClassOf rdf:resource="#DomainEntity"/>
+</owl:Class>
+
+<owl:Class rdf:about="#BeginnerLevel">
+  <rdfs:subClassOf rdf:resource="#DifficultyLevel"/>
+</owl:Class>
+
+<owl:Class rdf:about="#IntermediateLevel">
+  <rdfs:subClassOf rdf:resource="#DifficultyLevel"/>
+</owl:Class>
+
+<owl:Class rdf:about="#AdvancedLevel">
+  <rdfs:subClassOf rdf:resource="#DifficultyLevel"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Misconception">
+  <rdfs:subClassOf rdf:resource="#DomainEntity"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasRecommendedHint"/>
+      <owl:someValuesFrom rdf:resource="#HintStrategy"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#isMisconceptionOfTopic"/>
+      <owl:onClass rdf:resource="#ProgrammingTopic"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#SyntaxMisconception">
+  <rdfs:subClassOf rdf:resource="#Misconception"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LogicMisconception">
+  <rdfs:subClassOf rdf:resource="#Misconception"/>
+</owl:Class>
+
+<owl:Class rdf:about="#BoundaryMisconception">
+  <rdfs:subClassOf rdf:resource="#Misconception"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ScopeMisconception">
+  <rdfs:subClassOf rdf:resource="#Misconception"/>
+</owl:Class>
+
+<owl:Class rdf:about="#HintStrategy">
+  <rdfs:subClassOf rdf:resource="#DomainEntity"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ConceptualHintStrategy">
+  <rdfs:subClassOf rdf:resource="#HintStrategy"/>
+</owl:Class>
+
+<owl:Class rdf:about="#TraceHintStrategy">
+  <rdfs:subClassOf rdf:resource="#HintStrategy"/>
+</owl:Class>
+
+<owl:Class rdf:about="#WorkedExampleHintStrategy">
+  <rdfs:subClassOf rdf:resource="#HintStrategy"/>
+</owl:Class>
+
+<owl:Class rdf:about="#AssessmentItem">
+  <rdfs:subClassOf rdf:resource="#DomainEntity"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#coversTopic"/>
+      <owl:onClass rdf:resource="#ProgrammingTopic"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasDifficulty"/>
+      <owl:onClass rdf:resource="#DifficultyLevel"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#diagnosesMisconception"/>
+      <owl:someValuesFrom rdf:resource="#Misconception"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#CodeTracingItem">
+  <rdfs:subClassOf rdf:resource="#AssessmentItem"/>
+</owl:Class>
+
+<owl:Class rdf:about="#BugDiagnosisItem">
+  <rdfs:subClassOf rdf:resource="#AssessmentItem"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ConceptCheckItem">
+  <rdfs:subClassOf rdf:resource="#AssessmentItem"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LearningPathway">
+  <rdfs:subClassOf rdf:resource="#DomainEntity"/>
+</owl:Class>
+
+<owl:Class rdf:about="#RemedialPathway">
+  <rdfs:subClassOf rdf:resource="#LearningPathway"/>
+</owl:Class>
+
+<owl:Class rdf:about="#StandardPathway">
+  <rdfs:subClassOf rdf:resource="#LearningPathway"/>
+</owl:Class>
+
+<owl:Class rdf:about="#AcceleratedPathway">
+  <rdfs:subClassOf rdf:resource="#LearningPathway"/>
+</owl:Class>
+
+<owl:Class rdf:about="#FoundationalTopic">
+  <rdfs:subClassOf rdf:resource="#ProgrammingTopic"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#ProgrammingTopic"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasDifficulty"/>
+          <owl:someValuesFrom rdf:resource="#BeginnerLevel"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#AdvancedDiagnosticItem">
+  <rdfs:subClassOf rdf:resource="#AssessmentItem"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#AssessmentItem"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasDifficulty"/>
+          <owl:someValuesFrom rdf:resource="#AdvancedLevel"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#Beginner">
+  <rdf:type rdf:resource="#BeginnerLevel"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Beginner</hasTitle>
+  <hasDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Foundational syntax and linear control flow.</hasDescription>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Intermediate">
+  <rdf:type rdf:resource="#IntermediateLevel"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Intermediate</hasTitle>
+  <hasDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multi-branch conditions, loops, and functions.</hasDescription>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Advanced">
+  <rdf:type rdf:resource="#AdvancedLevel"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Advanced</hasTitle>
+  <hasDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Variable scope, mutable defaults, and recursion.</hasDescription>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RemedialPathwayInst">
+  <rdf:type rdf:resource="#RemedialPathway"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Remedial Scaffolding Pathway</hasTitle>
+  <hasDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Revisiting prerequisite topics after recurring misconceptions.</hasDescription>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#StandardPathwayInst">
+  <rdf:type rdf:resource="#StandardPathway"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Standard Mastery Pathway</hasTitle>
+  <hasDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Guided progression across Python control flow and functions.</hasDescription>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AcceleratedPathwayInst">
+  <rdf:type rdf:resource="#AcceleratedPathway"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Accelerated Challenge Pathway</hasTitle>
+  <hasDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Fast progression to advanced scope and recursion tasks.</hasDescription>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Construct_IfElifElse">
+  <rdf:type rdf:resource="#BranchingConstruct"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">if / elif / else Statement</hasTitle>
+  <hasSyntaxTemplate rdf:datatype="http://www.w3.org/2001/XMLSchema#string">if cond:
+    ...
+elif other_cond:
+    ...
+else:
+    ...</hasSyntaxTemplate>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Construct_BooleanOperators">
+  <rdf:type rdf:resource="#BranchingConstruct"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Boolean &amp; Comparison Operators</hasTitle>
+  <hasSyntaxTemplate rdf:datatype="http://www.w3.org/2001/XMLSchema#string">==, !=, &lt;, &lt;=, &gt;, &gt;=, and, or, not</hasSyntaxTemplate>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Construct_ForRange">
+  <rdf:type rdf:resource="#IterationConstruct"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">for Loop with range()</hasTitle>
+  <hasSyntaxTemplate rdf:datatype="http://www.w3.org/2001/XMLSchema#string">for i in range(start, stop, step):
+    ...</hasSyntaxTemplate>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Construct_WhileLoop">
+  <rdf:type rdf:resource="#IterationConstruct"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">while Loop &amp; break/continue</hasTitle>
+  <hasSyntaxTemplate rdf:datatype="http://www.w3.org/2001/XMLSchema#string">while condition:
+    if stop_cond:
+        break</hasSyntaxTemplate>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Construct_DefReturn">
+  <rdf:type rdf:resource="#FunctionConstruct"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">def &amp; return Statement</hasTitle>
+  <hasSyntaxTemplate rdf:datatype="http://www.w3.org/2001/XMLSchema#string">def func(param):
+    return value</hasSyntaxTemplate>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Construct_ScopeRecursion">
+  <rdf:type rdf:resource="#FunctionConstruct"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lexical Scope &amp; Recursive Base Case</hasTitle>
+  <hasSyntaxTemplate rdf:datatype="http://www.w3.org/2001/XMLSchema#string">def rec(n):
+    if n &lt;= 0:
+        return 0
+    return n + rec(n - 1)</hasSyntaxTemplate>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Strategy_Conceptual">
+  <rdf:type rdf:resource="#ConceptualHintStrategy"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Conceptual Rule Clarification</hasTitle>
+  <hasDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Prompts learner to recall the underlying Python execution rule.</hasDescription>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Strategy_ExecutionTrace">
+  <rdf:type rdf:resource="#TraceHintStrategy"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Step-by-Step State Trace</hasTitle>
+  <hasDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Walks through variable values and branch evaluations line-by-line.</hasDescription>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Strategy_WorkedExample">
+  <rdf:type rdf:resource="#WorkedExampleHintStrategy"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Analogous Worked Mini-Example</hasTitle>
+  <hasDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Shows a concise parallel snippet contrasting common pitfalls.</hasDescription>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Topic_ConditionalBasics">
+  <rdf:type rdf:resource="#ConditionalTopic"/>
+  <hasDifficulty rdf:resource="#Beginner"/>
+  <targetsConstruct rdf:resource="#Construct_IfElifElse"/>
+  <targetsConstruct rdf:resource="#Construct_BooleanOperators"/>
+  <rdf:type rdf:resource="#FoundationalTopic"/>
+  <isPrerequisiteOf rdf:resource="#Topic_WhileLoopsControl"/>
+  <isPrerequisiteOf rdf:resource="#Topic_FunctionDefinitions"/>
+  <isPrerequisiteOf rdf:resource="#Topic_ScopeAndRecursion"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1. Conditional Basics (if / elif / else)</hasTitle>
+  <hasDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Evaluating boolean expressions, comparison operators, and mutually exclusive elif chains.</hasDescription>
+  <hasConceptSummary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">In Python, an if/elif/else chain evaluates conditions top-to-bottom and executes ONLY the first branch whose condition evaluates to True. Equality uses '==' while '=' performs assignment.</hasConceptSummary>
+  <hasOrderIndex rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasOrderIndex>
+  <hasMasteryThreshold rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.7</hasMasteryThreshold>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Topic_NestedConditionals">
+  <rdf:type rdf:resource="#ConditionalTopic"/>
+  <hasDifficulty rdf:resource="#Intermediate"/>
+  <hasPrerequisite rdf:resource="#Topic_ConditionalBasics"/>
+  <targetsConstruct rdf:resource="#Construct_IfElifElse"/>
+  <targetsConstruct rdf:resource="#Construct_BooleanOperators"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2. Nested Conditionals &amp; Boolean Precedence</hasTitle>
+  <hasDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Combining 'and', 'or', 'not' with operator precedence and nested indentation blocks.</hasDescription>
+  <hasConceptSummary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Boolean precedence in Python follows: not &gt; and &gt; or. Nested 'if' statements only execute if the enclosing outer 'if' condition was True. Parentheses clarify compound logic.</hasConceptSummary>
+  <hasOrderIndex rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasOrderIndex>
+  <hasMasteryThreshold rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.7</hasMasteryThreshold>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Topic_ForLoops">
+  <rdf:type rdf:resource="#LoopTopic"/>
+  <hasDifficulty rdf:resource="#Beginner"/>
+  <hasPrerequisite rdf:resource="#Topic_ConditionalBasics"/>
+  <targetsConstruct rdf:resource="#Construct_ForRange"/>
+  <rdf:type rdf:resource="#FoundationalTopic"/>
+  <isPrerequisiteOf rdf:resource="#Topic_ScopeAndRecursion"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3. For Loops &amp; range() Boundaries</hasTitle>
+  <hasDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Definite iteration over sequences and half-open intervals in range(start, stop, step).</hasDescription>
+  <hasConceptSummary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Python's range(start, stop) generates integers from 'start' up to 'stop - 1' (stop is exclusive). Accumulators should be initialised outside the loop before iterating.</hasConceptSummary>
+  <hasOrderIndex rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasOrderIndex>
+  <hasMasteryThreshold rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.7</hasMasteryThreshold>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Topic_WhileLoopsControl">
+  <rdf:type rdf:resource="#LoopTopic"/>
+  <hasDifficulty rdf:resource="#Intermediate"/>
+  <hasPrerequisite rdf:resource="#Topic_ForLoops"/>
+  <targetsConstruct rdf:resource="#Construct_WhileLoop"/>
+  <hasPrerequisite rdf:resource="#Topic_ConditionalBasics"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4. While Loops, break &amp; continue</hasTitle>
+  <hasDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Indefinite iteration, loop state updates, and control transfer with break and continue.</hasDescription>
+  <hasConceptSummary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A while loop repeats while its condition stays True; the loop variable must change toward termination to avoid infinite loops. 'break' exits the loop immediately, whereas 'continue' skips to the next iteration.</hasConceptSummary>
+  <hasOrderIndex rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</hasOrderIndex>
+  <hasMasteryThreshold rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.75</hasMasteryThreshold>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Topic_FunctionDefinitions">
+  <rdf:type rdf:resource="#FunctionTopic"/>
+  <hasDifficulty rdf:resource="#Intermediate"/>
+  <hasPrerequisite rdf:resource="#Topic_ForLoops"/>
+  <targetsConstruct rdf:resource="#Construct_DefReturn"/>
+  <hasPrerequisite rdf:resource="#Topic_ConditionalBasics"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5. Function Definitions, Parameters &amp; return</hasTitle>
+  <hasDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Defining reusable functions, passing arguments, and distinguishing return from print().</hasDescription>
+  <hasConceptSummary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The 'return' statement sends a value back to the caller and exits the function immediately. Calling print() displays text to stdout but leaves the function returning None unless return is used.</hasConceptSummary>
+  <hasOrderIndex rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</hasOrderIndex>
+  <hasMasteryThreshold rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.75</hasMasteryThreshold>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Topic_ScopeAndRecursion">
+  <rdf:type rdf:resource="#FunctionTopic"/>
+  <hasDifficulty rdf:resource="#Advanced"/>
+  <hasPrerequisite rdf:resource="#Topic_WhileLoopsControl"/>
+  <hasPrerequisite rdf:resource="#Topic_FunctionDefinitions"/>
+  <targetsConstruct rdf:resource="#Construct_ScopeRecursion"/>
+  <targetsConstruct rdf:resource="#Construct_DefReturn"/>
+  <hasPrerequisite rdf:resource="#Topic_ConditionalBasics"/>
+  <hasPrerequisite rdf:resource="#Topic_ForLoops"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6. Variable Scope &amp; Introductory Recursion</hasTitle>
+  <hasDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">LEGB variable scope, mutable default argument pitfalls, and recursive base cases.</hasDescription>
+  <hasConceptSummary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Variables assigned inside a function are local unless declared global, and cannot be read before local assignment. Mutable default arguments (like list=[]) are evaluated once at function definition time. Every recursive function requires a reachable base case.</hasConceptSummary>
+  <hasOrderIndex rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</hasOrderIndex>
+  <hasMasteryThreshold rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.8</hasMasteryThreshold>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Misconception_ElifFallthrough">
+  <rdf:type rdf:resource="#LogicMisconception"/>
+  <isMisconceptionOfTopic rdf:resource="#Topic_ConditionalBasics"/>
+  <hasRecommendedHint rdf:resource="#Strategy_Conceptual"/>
+  <hasRecommendedHint rdf:resource="#Strategy_ExecutionTrace"/>
+  <requiresRemediationTopic rdf:resource="#Topic_ConditionalBasics"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sequential Elif Fallthrough Assumption</hasTitle>
+  <hasDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Learner assumes multiple true elif branches execute like independent if statements.</hasDescription>
+  <hasMisconceptionPattern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Treats if/elif/else as sequential independent if blocks.</hasMisconceptionPattern>
+  <hasHintStep1 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Remember that an if/elif/else block is mutually exclusive: once ONE condition matches, the rest of the chain is skipped.</hasHintStep1>
+  <hasHintStep2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Trace from top to bottom: check the very first 'if' condition. If it is True, mark that branch and jump past the entire elif/else block.</hasHintStep2>
+  <hasHintStep3 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Example: for x = 15, 'if x &gt; 5: print("A")' followed by 'elif x &gt; 10: print("B")' prints ONLY 'A', because the first condition succeeded.</hasHintStep3>
+  <hasReasoningRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Selected output included statements from later elif/else branches after an earlier branch already evaluated to True.</hasReasoningRule>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Misconception_AssignmentVsEquality">
+  <rdf:type rdf:resource="#SyntaxMisconception"/>
+  <isMisconceptionOfTopic rdf:resource="#Topic_ConditionalBasics"/>
+  <hasRecommendedHint rdf:resource="#Strategy_WorkedExample"/>
+  <hasRecommendedHint rdf:resource="#Strategy_Conceptual"/>
+  <requiresRemediationTopic rdf:resource="#Topic_ConditionalBasics"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Assignment (=) vs Equality (==) Confusion</hasTitle>
+  <hasDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Learner confuses variable assignment '=' with equality comparison '==' or ignores operator syntax.</hasDescription>
+  <hasMisconceptionPattern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Uses '=' inside conditional test or misreads '==' result.</hasMisconceptionPattern>
+  <hasHintStep1 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">In Python, '=' assigns a value to a variable, whereas '==' compares two values and returns a boolean (True or False).</hasHintStep1>
+  <hasHintStep2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Inspect the conditional header carefully: using a single '=' inside 'if x = 5:' triggers a SyntaxError in Python.</hasHintStep2>
+  <hasHintStep3 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Correct pattern: 'if score == 100:' checks equality; 'score = 100' stores 100 in score.</hasHintStep3>
+  <hasReasoningRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Learner overlooked single '=' inside an 'if' header or confused assignment side effects with boolean equality.</hasReasoningRule>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Misconception_BooleanPrecedence">
+  <rdf:type rdf:resource="#LogicMisconception"/>
+  <isMisconceptionOfTopic rdf:resource="#Topic_NestedConditionals"/>
+  <hasRecommendedHint rdf:resource="#Strategy_Conceptual"/>
+  <hasRecommendedHint rdf:resource="#Strategy_ExecutionTrace"/>
+  <requiresRemediationTopic rdf:resource="#Topic_NestedConditionals"/>
+  <requiresRemediationTopic rdf:resource="#Topic_ConditionalBasics"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Left-to-Right Boolean Evaluation Neglecting Precedence</hasTitle>
+  <hasDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Learner evaluates 'or' before 'and' strictly left-to-right instead of applying not &gt; and &gt; or.</hasDescription>
+  <hasMisconceptionPattern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Evaluates (A or B) and C when expression is A or B and C.</hasMisconceptionPattern>
+  <hasHintStep1 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Python boolean operators do NOT have equal precedence: 'not' binds tightest, then 'and', and finally 'or'.</hasHintStep1>
+  <hasHintStep2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Group the 'and' sub-expression with mental parentheses first, then combine the result with 'or'.</hasHintStep2>
+  <hasHintStep3 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Example: True or False and False evaluates as True or (False and False) -&gt; True or False -&gt; True.</hasHintStep3>
+  <hasReasoningRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Answer matches strict left-to-right evaluation rather than Python's precedence hierarchy (not &gt; and &gt; or).</hasReasoningRule>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Misconception_OuterIfBypass">
+  <rdf:type rdf:resource="#LogicMisconception"/>
+  <isMisconceptionOfTopic rdf:resource="#Topic_NestedConditionals"/>
+  <hasRecommendedHint rdf:resource="#Strategy_WorkedExample"/>
+  <hasRecommendedHint rdf:resource="#Strategy_ExecutionTrace"/>
+  <requiresRemediationTopic rdf:resource="#Topic_ConditionalBasics"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Nested Inner Branch Execution When Outer Fails</hasTitle>
+  <hasDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Learner assumes an inner nested 'if' or its 'else' executes even when the outer 'if' condition is False.</hasDescription>
+  <hasMisconceptionPattern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Evaluates nested indentation block independently of outer guard.</hasMisconceptionPattern>
+  <hasHintStep1 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Check indentation! A nested 'if/else' belongs completely inside the outer 'if' body.</hasHintStep1>
+  <hasHintStep2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">If the outer 'if' condition is False, Python skips the entire indented block inside it, including the inner 'else'.</hasHintStep2>
+  <hasHintStep3 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Trace rule: match every 'else' with the 'if' at the exact same indentation column.</hasHintStep3>
+  <hasReasoningRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Chosen output could only occur if Python entered a nested block whose outer guard was False.</hasReasoningRule>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Misconception_RangeInclusiveStop">
+  <rdf:type rdf:resource="#BoundaryMisconception"/>
+  <isMisconceptionOfTopic rdf:resource="#Topic_ForLoops"/>
+  <hasRecommendedHint rdf:resource="#Strategy_Conceptual"/>
+  <hasRecommendedHint rdf:resource="#Strategy_ExecutionTrace"/>
+  <requiresRemediationTopic rdf:resource="#Topic_ForLoops"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Inclusive Upper Bound in range()</hasTitle>
+  <hasDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Learner assumes range(start, stop) includes the stop value.</hasDescription>
+  <hasMisconceptionPattern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Treats range(1, 5) as [1, 2, 3, 4, 5].</hasMisconceptionPattern>
+  <hasHintStep1 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Python's range(start, stop) is half-open: it includes 'start' and stops BEFORE 'stop'.</hasHintStep1>
+  <hasHintStep2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">List the sequence starting at start and stop at stop - 1 (or count total iterations = stop - start).</hasHintStep2>
+  <hasHintStep3 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Example: list(range(1, 5)) produces [1, 2, 3, 4], which has 4 items, NOT 5.</hasHintStep3>
+  <hasReasoningRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Predicted value or iteration count equals the inclusive interval (included the stop endpoint).</hasReasoningRule>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Misconception_AccumulatorReset">
+  <rdf:type rdf:resource="#LogicMisconception"/>
+  <isMisconceptionOfTopic rdf:resource="#Topic_ForLoops"/>
+  <hasRecommendedHint rdf:resource="#Strategy_WorkedExample"/>
+  <hasRecommendedHint rdf:resource="#Strategy_ExecutionTrace"/>
+  <requiresRemediationTopic rdf:resource="#Topic_ForLoops"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Accumulator Initialised Inside Loop Body</hasTitle>
+  <hasDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Learner misses that resetting total = 0 inside a loop overwrites previous iterations.</hasDescription>
+  <hasMisconceptionPattern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Computes cumulative sum as if initialisation happened before the loop.</hasMisconceptionPattern>
+  <hasHintStep1 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Look closely at which lines are indented inside the 'for' loop body — every indented line runs on EVERY iteration.</hasHintStep1>
+  <hasHintStep2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Trace 'total' on iteration 1, iteration 2, and the final iteration. Does 'total = 0' erase prior additions?</hasHintStep2>
+  <hasHintStep3 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">If 'total = 0' is inside the loop, only the final iteration's addition survives. Move initialisation above 'for' to accumulate.</hasHintStep3>
+  <hasReasoningRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Learner computed full cumulative sum even though the accumulator variable was re-initialised inside the loop body.</hasReasoningRule>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Misconception_InfiniteWhileNoUpdate">
+  <rdf:type rdf:resource="#BoundaryMisconception"/>
+  <isMisconceptionOfTopic rdf:resource="#Topic_WhileLoopsControl"/>
+  <hasRecommendedHint rdf:resource="#Strategy_Conceptual"/>
+  <hasRecommendedHint rdf:resource="#Strategy_ExecutionTrace"/>
+  <requiresRemediationTopic rdf:resource="#Topic_WhileLoopsControl"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Overlooking Missing Loop State Update</hasTitle>
+  <hasDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Learner assumes a while loop terminates automatically without updating its control variable.</hasDescription>
+  <hasMisconceptionPattern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Assumes termination when loop condition variable never changes.</hasMisconceptionPattern>
+  <hasHintStep1 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A while loop does not advance a counter automatically — check whether the condition variable changes inside the loop.</hasHintStep1>
+  <hasHintStep2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Trace the loop variable after pass 1 and pass 2. If it remains identical, will the condition ever become False?</hasHintStep2>
+  <hasHintStep3 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Example: 'while n &gt; 0: print(n)' without 'n -= 1' loops forever (infinite loop).</hasHintStep3>
+  <hasReasoningRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Learner predicted finite output for a while loop whose condition variable is invariant or moves away from termination.</hasReasoningRule>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Misconception_BreakVsContinue">
+  <rdf:type rdf:resource="#LogicMisconception"/>
+  <isMisconceptionOfTopic rdf:resource="#Topic_WhileLoopsControl"/>
+  <hasRecommendedHint rdf:resource="#Strategy_WorkedExample"/>
+  <hasRecommendedHint rdf:resource="#Strategy_Conceptual"/>
+  <requiresRemediationTopic rdf:resource="#Topic_WhileLoopsControl"/>
+  <requiresRemediationTopic rdf:resource="#Topic_ForLoops"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Confusing break and continue Control Flow</hasTitle>
+  <hasDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Learner confuses skipping the current iteration (continue) with exiting the entire loop (break).</hasDescription>
+  <hasMisconceptionPattern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Treats continue as break or assumes break still executes remaining iterations.</hasMisconceptionPattern>
+  <hasHintStep1 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">'break' terminates the entire loop immediately; 'continue' skips ONLY the rest of the current iteration and jumps back to the loop header.</hasHintStep1>
+  <hasHintStep2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Trace when the condition triggers: does execution jump to the next item in the loop, or straight outside the loop?</hasHintStep2>
+  <hasHintStep3 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">With 'if i == 2: continue', iteration 2's trailing print is skipped, but iteration 3 still runs.</hasHintStep3>
+  <hasReasoningRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Output reflects stopping all future iterations on 'continue' or continuing iterations after 'break'.</hasReasoningRule>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Misconception_ReturnVsPrint">
+  <rdf:type rdf:resource="#ScopeMisconception"/>
+  <isMisconceptionOfTopic rdf:resource="#Topic_FunctionDefinitions"/>
+  <hasRecommendedHint rdf:resource="#Strategy_WorkedExample"/>
+  <hasRecommendedHint rdf:resource="#Strategy_Conceptual"/>
+  <requiresRemediationTopic rdf:resource="#Topic_FunctionDefinitions"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Confusing print() Output with Function return Value</hasTitle>
+  <hasDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Learner assumes a function that prints a value also returns that value to the caller.</hasDescription>
+  <hasMisconceptionPattern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Expects print(x) inside def to substitute for return x.</hasMisconceptionPattern>
+  <hasHintStep1 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Distinguish screen output from data flow: print() writes text to the console, whereas 'return' hands a value back to the caller.</hasHintStep1>
+  <hasHintStep2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">If a function finishes without executing a 'return' statement, Python implicitly returns None.</hasHintStep2>
+  <hasHintStep3 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Example: def f(): print(5) -&gt; res = f() prints 5, then res holds None (so res + 1 raises TypeError).</hasHintStep3>
+  <hasReasoningRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Learner treated printed console text as the returned expression value instead of None.</hasReasoningRule>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Misconception_EarlyReturnUnreachable">
+  <rdf:type rdf:resource="#LogicMisconception"/>
+  <isMisconceptionOfTopic rdf:resource="#Topic_FunctionDefinitions"/>
+  <hasRecommendedHint rdf:resource="#Strategy_Conceptual"/>
+  <hasRecommendedHint rdf:resource="#Strategy_ExecutionTrace"/>
+  <requiresRemediationTopic rdf:resource="#Topic_FunctionDefinitions"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Assuming Code After return Still Executes</hasTitle>
+  <hasDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Learner expects statements following an executed return statement inside a function to run.</hasDescription>
+  <hasMisconceptionPattern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Traces lines sequentially past an unconditional return.</hasMisconceptionPattern>
+  <hasHintStep1 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Executing 'return' exits the function immediately and hands control back to the calling line.</hasHintStep1>
+  <hasHintStep2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">As soon as your trace hits a 'return' statement, stop tracing inside that function — any lines below it are unreachable.</hasHintStep2>
+  <hasHintStep3 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Example: in 'return a; return b', only 'a' is ever returned.</hasHintStep3>
+  <hasReasoningRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Selected result incorporates computations or a second return occurring after an already-executed return.</hasReasoningRule>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Misconception_LocalScopeLeak">
+  <rdf:type rdf:resource="#ScopeMisconception"/>
+  <isMisconceptionOfTopic rdf:resource="#Topic_ScopeAndRecursion"/>
+  <hasRecommendedHint rdf:resource="#Strategy_Conceptual"/>
+  <hasRecommendedHint rdf:resource="#Strategy_ExecutionTrace"/>
+  <requiresRemediationTopic rdf:resource="#Topic_FunctionDefinitions"/>
+  <requiresRemediationTopic rdf:resource="#Topic_ScopeAndRecursion"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Local Scope / UnboundLocalError Misconception</hasTitle>
+  <hasDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Learner assumes local function variables leak globally or modifies a global variable without 'global'.</hasDescription>
+  <hasMisconceptionPattern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Expects local assignment inside def to mutate outer variable or ignore UnboundLocalError.</hasMisconceptionPattern>
+  <hasHintStep1 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Assigning to a variable anywhere inside a function marks that variable name as LOCAL to the function.</hasHintStep1>
+  <hasHintStep2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Check whether the inner function assigns 'x = ...' — if it reads 'x' before assigning locally without 'global x', Python raises UnboundLocalError; otherwise outer 'x' stays unchanged.</hasHintStep2>
+  <hasHintStep3 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">In 'x = 10; def f(): x = 20; f(); print(x)', the outer x remains 10 because f created a separate local x.</hasHintStep3>
+  <hasReasoningRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Learner assumed inner assignment mutated global state or overlooked Python's compile-time local binding rule.</hasReasoningRule>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Misconception_MissingBaseCaseOrDefault">
+  <rdf:type rdf:resource="#BoundaryMisconception"/>
+  <isMisconceptionOfTopic rdf:resource="#Topic_ScopeAndRecursion"/>
+  <hasRecommendedHint rdf:resource="#Strategy_WorkedExample"/>
+  <hasRecommendedHint rdf:resource="#Strategy_Conceptual"/>
+  <requiresRemediationTopic rdf:resource="#Topic_FunctionDefinitions"/>
+  <requiresRemediationTopic rdf:resource="#Topic_ScopeAndRecursion"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mutable Default Argument &amp; Recursive Base Case Oversight</hasTitle>
+  <hasDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Learner assumes default list arguments re-create per call or overlooks missing recursion termination.</hasDescription>
+  <hasMisconceptionPattern rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Treats def f(items=[]) as fresh list each call or ignores missing base case.</hasMisconceptionPattern>
+  <hasHintStep1 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Check two critical Python rules: (1) default arguments are evaluated ONCE at 'def' time, and (2) recursive functions need a base case that returns without recursing.</hasHintStep1>
+  <hasHintStep2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Trace the second call to the function or trace recursion down toward 0: does the list keep prior elements, or does the call stack ever stop?</hasHintStep2>
+  <hasHintStep3 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Use 'items=None' and 'if items is None: items = []' for fresh lists, and always guard recursion with 'if n &lt;= 0: return ...'.</hasHintStep3>
+  <hasReasoningRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Learner assumed fresh default object per invocation or missed unbounded recursion depth.</hasReasoningRule>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Item_Cond_1">
+  <rdf:type rdf:resource="#CodeTracingItem"/>
+  <coversTopic rdf:resource="#Topic_ConditionalBasics"/>
+  <hasDifficulty rdf:resource="#Beginner"/>
+  <diagnosesMisconception rdf:resource="#Misconception_ElifFallthrough"/>
+  <diagnosesMisconception rdf:resource="#Misconception_AssignmentVsEquality"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Elif Chain Output Trace</hasTitle>
+  <hasCodeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">score = 85
+if score &gt;= 70:
+    print('Pass')
+elif score &gt;= 80:
+    print('Merit')
+else:
+    print('Retry')</hasCodeSnippet>
+  <hasPromptText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What does this Python snippet print?</hasPromptText>
+  <hasExpectedAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A</hasExpectedAnswer>
+  <hasCorrectExplanation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">score is 85, so 'score &gt;= 70' is evaluated first and is True. Python prints 'Pass' and skips the remaining elif/else branches.</hasCorrectExplanation>
+  <hasOptionsJson rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[{"id": "A", "text": "Pass", "misconception_id": null, "misconception_iri": null}, {"id": "B", "text": "Pass followed by Merit", "misconception_id": "Misconception_ElifFallthrough", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_ElifFallthrough"}, {"id": "C", "text": "Merit", "misconception_id": "Misconception_ElifFallthrough", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_ElifFallthrough"}, {"id": "D", "text": "Pass, Merit, and Retry", "misconception_id": "Misconception_ElifFallthrough", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_ElifFallthrough"}]</hasOptionsJson>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Item_Cond_2">
+  <rdf:type rdf:resource="#BugDiagnosisItem"/>
+  <coversTopic rdf:resource="#Topic_ConditionalBasics"/>
+  <hasDifficulty rdf:resource="#Beginner"/>
+  <diagnosesMisconception rdf:resource="#Misconception_AssignmentVsEquality"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Diagnose Equality Bug in Condition</hasTitle>
+  <hasCodeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">status = 'ready'
+if status = 'ready':
+    print('Go')</hasCodeSnippet>
+  <hasPromptText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What happens when you run this code?</hasPromptText>
+  <hasExpectedAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B</hasExpectedAnswer>
+  <hasCorrectExplanation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A single '=' is the assignment operator and is invalid syntax inside an 'if' condition; '==' must be used for comparison.</hasCorrectExplanation>
+  <hasOptionsJson rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[{"id": "A", "text": "It prints Go", "misconception_id": "Misconception_AssignmentVsEquality", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_AssignmentVsEquality"}, {"id": "B", "text": "SyntaxError because '=' is assignment, not '=='", "misconception_id": null, "misconception_iri": null}, {"id": "C", "text": "It prints nothing because status becomes False", "misconception_id": "Misconception_AssignmentVsEquality", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_AssignmentVsEquality"}, {"id": "D", "text": "NameError on status", "misconception_id": "Misconception_AssignmentVsEquality", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_AssignmentVsEquality"}]</hasOptionsJson>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Item_Cond_3">
+  <rdf:type rdf:resource="#ConceptCheckItem"/>
+  <coversTopic rdf:resource="#Topic_ConditionalBasics"/>
+  <hasDifficulty rdf:resource="#Beginner"/>
+  <diagnosesMisconception rdf:resource="#Misconception_ElifFallthrough"/>
+  <diagnosesMisconception rdf:resource="#Misconception_AssignmentVsEquality"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mutually Exclusive Boundary Check</hasTitle>
+  <hasCodeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">temp = 0
+if temp &gt; 0:
+    label = 'Positive'
+elif temp &lt; 0:
+    label = 'Negative'
+else:
+    label = 'Zero'
+print(label)</hasCodeSnippet>
+  <hasPromptText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What is printed when temp = 0?</hasPromptText>
+  <hasExpectedAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C</hasExpectedAnswer>
+  <hasCorrectExplanation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Neither 0 &gt; 0 nor 0 &lt; 0 is True, so execution falls into the default 'else' branch and prints 'Zero'.</hasCorrectExplanation>
+  <hasOptionsJson rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[{"id": "A", "text": "Positive", "misconception_id": "Misconception_ElifFallthrough", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_ElifFallthrough"}, {"id": "B", "text": "Negative", "misconception_id": "Misconception_AssignmentVsEquality", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_AssignmentVsEquality"}, {"id": "C", "text": "Zero", "misconception_id": null, "misconception_iri": null}, {"id": "D", "text": "Positive then Zero", "misconception_id": "Misconception_ElifFallthrough", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_ElifFallthrough"}]</hasOptionsJson>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Item_Nested_1">
+  <rdf:type rdf:resource="#CodeTracingItem"/>
+  <coversTopic rdf:resource="#Topic_NestedConditionals"/>
+  <hasDifficulty rdf:resource="#Intermediate"/>
+  <diagnosesMisconception rdf:resource="#Misconception_BooleanPrecedence"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Boolean Precedence Evaluation</hasTitle>
+  <hasCodeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">is_admin = True
+has_key = False
+is_active = False
+if is_admin or has_key and is_active:
+    print('Access Granted')
+else:
+    print('Denied')</hasCodeSnippet>
+  <hasPromptText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Which output is produced by Python's operator precedence?</hasPromptText>
+  <hasExpectedAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A</hasExpectedAnswer>
+  <hasCorrectExplanation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">'and' has higher precedence than 'or', so it evaluates as True or (False and False) -&gt; True or False -&gt; True, printing 'Access Granted'.</hasCorrectExplanation>
+  <hasOptionsJson rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[{"id": "A", "text": "Access Granted", "misconception_id": null, "misconception_iri": null}, {"id": "B", "text": "Denied (because left-to-right gives True and False = False)", "misconception_id": "Misconception_BooleanPrecedence", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_BooleanPrecedence"}, {"id": "C", "text": "SyntaxError due to missing parentheses", "misconception_id": "Misconception_BooleanPrecedence", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_BooleanPrecedence"}, {"id": "D", "text": "Both Access Granted and Denied", "misconception_id": "Misconception_ElifFallthrough", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_ElifFallthrough"}]</hasOptionsJson>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Item_Nested_2">
+  <rdf:type rdf:resource="#CodeTracingItem"/>
+  <coversTopic rdf:resource="#Topic_NestedConditionals"/>
+  <hasDifficulty rdf:resource="#Intermediate"/>
+  <diagnosesMisconception rdf:resource="#Misconception_OuterIfBypass"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Nested Indentation Guard Trace</hasTitle>
+  <hasCodeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">age = 16
+has_id = True
+if age &gt;= 18:
+    if has_id:
+        print('Enter')
+    else:
+        print('Need ID')
+print('Done')</hasCodeSnippet>
+  <hasPromptText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What is printed for age = 16 and has_id = True?</hasPromptText>
+  <hasExpectedAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C</hasExpectedAnswer>
+  <hasCorrectExplanation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Outer 'if age &gt;= 18' is False, so the entire nested if/else block is skipped. Only the unindented 'print("Done")' executes.</hasCorrectExplanation>
+  <hasOptionsJson rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[{"id": "A", "text": "Need ID followed by Done", "misconception_id": "Misconception_OuterIfBypass", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_OuterIfBypass"}, {"id": "B", "text": "Enter followed by Done", "misconception_id": "Misconception_OuterIfBypass", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_OuterIfBypass"}, {"id": "C", "text": "Done", "misconception_id": null, "misconception_iri": null}, {"id": "D", "text": "Nothing is printed", "misconception_id": "Misconception_OuterIfBypass", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_OuterIfBypass"}]</hasOptionsJson>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Item_Nested_3">
+  <rdf:type rdf:resource="#ConceptCheckItem"/>
+  <coversTopic rdf:resource="#Topic_NestedConditionals"/>
+  <hasDifficulty rdf:resource="#Intermediate"/>
+  <diagnosesMisconception rdf:resource="#Misconception_BooleanPrecedence"/>
+  <diagnosesMisconception rdf:resource="#Misconception_OuterIfBypass"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Negation Precedence with not</hasTitle>
+  <hasCodeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = 5
+y = 10
+print(not x &gt; 10 and y == 10)</hasCodeSnippet>
+  <hasPromptText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What boolean value is printed?</hasPromptText>
+  <hasExpectedAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B</hasExpectedAnswer>
+  <hasCorrectExplanation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Comparison runs first (x &gt; 10 is False), then 'not False' is True, and 'True and (y == 10)' evaluates to True.</hasCorrectExplanation>
+  <hasOptionsJson rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[{"id": "A", "text": "False", "misconception_id": "Misconception_BooleanPrecedence", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_BooleanPrecedence"}, {"id": "B", "text": "True", "misconception_id": null, "misconception_iri": null}, {"id": "C", "text": "TypeError", "misconception_id": "Misconception_BooleanPrecedence", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_BooleanPrecedence"}, {"id": "D", "text": "None", "misconception_id": "Misconception_OuterIfBypass", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_OuterIfBypass"}]</hasOptionsJson>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Item_For_1">
+  <rdf:type rdf:resource="#CodeTracingItem"/>
+  <coversTopic rdf:resource="#Topic_ForLoops"/>
+  <hasDifficulty rdf:resource="#Beginner"/>
+  <diagnosesMisconception rdf:resource="#Misconception_RangeInclusiveStop"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Half-Open range() Sequence</hasTitle>
+  <hasCodeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nums = []
+for i in range(1, 5):
+    nums.append(i)
+print(nums)</hasCodeSnippet>
+  <hasPromptText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What list is printed?</hasPromptText>
+  <hasExpectedAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B</hasExpectedAnswer>
+  <hasCorrectExplanation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">range(1, 5) starts at 1 and stops before 5, yielding [1, 2, 3, 4].</hasCorrectExplanation>
+  <hasOptionsJson rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[{"id": "A", "text": "[1, 2, 3, 4, 5]", "misconception_id": "Misconception_RangeInclusiveStop", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_RangeInclusiveStop"}, {"id": "B", "text": "[1, 2, 3, 4]", "misconception_id": null, "misconception_iri": null}, {"id": "C", "text": "[0, 1, 2, 3, 4]", "misconception_id": "Misconception_RangeInclusiveStop", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_RangeInclusiveStop"}, {"id": "D", "text": "[2, 3, 4, 5]", "misconception_id": "Misconception_RangeInclusiveStop", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_RangeInclusiveStop"}]</hasOptionsJson>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Item_For_2">
+  <rdf:type rdf:resource="#BugDiagnosisItem"/>
+  <coversTopic rdf:resource="#Topic_ForLoops"/>
+  <hasDifficulty rdf:resource="#Beginner"/>
+  <diagnosesMisconception rdf:resource="#Misconception_AccumulatorReset"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Accumulator Reset Inside Loop</hasTitle>
+  <hasCodeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">for n in [2, 4, 6]:
+    total = 0
+    total += n
+print(total)</hasCodeSnippet>
+  <hasPromptText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What value is printed after the loop finishes?</hasPromptText>
+  <hasExpectedAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C</hasExpectedAnswer>
+  <hasCorrectExplanation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">'total = 0' is indented inside the loop, so total resets to 0 on every iteration. On the final pass (n = 6), total becomes 6.</hasCorrectExplanation>
+  <hasOptionsJson rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[{"id": "A", "text": "12", "misconception_id": "Misconception_AccumulatorReset", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_AccumulatorReset"}, {"id": "B", "text": "0", "misconception_id": "Misconception_AccumulatorReset", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_AccumulatorReset"}, {"id": "C", "text": "6", "misconception_id": null, "misconception_iri": null}, {"id": "D", "text": "2", "misconception_id": "Misconception_AccumulatorReset", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_AccumulatorReset"}]</hasOptionsJson>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Item_For_3">
+  <rdf:type rdf:resource="#CodeTracingItem"/>
+  <coversTopic rdf:resource="#Topic_ForLoops"/>
+  <hasDifficulty rdf:resource="#Beginner"/>
+  <diagnosesMisconception rdf:resource="#Misconception_RangeInclusiveStop"/>
+  <diagnosesMisconception rdf:resource="#Misconception_AccumulatorReset"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Stepped range() Iteration Count</hasTitle>
+  <hasCodeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">count = 0
+for i in range(0, 10, 3):
+    count += 1
+print(count)</hasCodeSnippet>
+  <hasPromptText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">How many iterations does this loop execute?</hasPromptText>
+  <hasExpectedAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A</hasExpectedAnswer>
+  <hasCorrectExplanation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">range(0, 10, 3) generates 0, 3, 6, 9 — a total of 4 values.</hasCorrectExplanation>
+  <hasOptionsJson rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[{"id": "A", "text": "4", "misconception_id": null, "misconception_iri": null}, {"id": "B", "text": "3", "misconception_id": "Misconception_RangeInclusiveStop", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_RangeInclusiveStop"}, {"id": "C", "text": "5", "misconception_id": "Misconception_RangeInclusiveStop", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_RangeInclusiveStop"}, {"id": "D", "text": "10", "misconception_id": "Misconception_AccumulatorReset", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_AccumulatorReset"}]</hasOptionsJson>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Item_While_1">
+  <rdf:type rdf:resource="#BugDiagnosisItem"/>
+  <coversTopic rdf:resource="#Topic_WhileLoopsControl"/>
+  <hasDifficulty rdf:resource="#Intermediate"/>
+  <diagnosesMisconception rdf:resource="#Misconception_InfiniteWhileNoUpdate"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Missing While Loop State Update</hasTitle>
+  <hasCodeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">count = 3
+while count &gt; 0:
+    print(count)
+    count += 1</hasCodeSnippet>
+  <hasPromptText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What behaviour does this loop exhibit?</hasPromptText>
+  <hasExpectedAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D</hasExpectedAnswer>
+  <hasCorrectExplanation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">count starts at 3 and increases (+= 1), so 'count &gt; 0' remains True indefinitely, causing an infinite loop.</hasCorrectExplanation>
+  <hasOptionsJson rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[{"id": "A", "text": "Prints 3, 2, 1 and stops", "misconception_id": "Misconception_InfiniteWhileNoUpdate", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_InfiniteWhileNoUpdate"}, {"id": "B", "text": "Prints 3 once and exits", "misconception_id": "Misconception_InfiniteWhileNoUpdate", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_InfiniteWhileNoUpdate"}, {"id": "C", "text": "Prints nothing", "misconception_id": "Misconception_InfiniteWhileNoUpdate", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_InfiniteWhileNoUpdate"}, {"id": "D", "text": "Runs indefinitely (infinite loop)", "misconception_id": null, "misconception_iri": null}]</hasOptionsJson>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Item_While_2">
+  <rdf:type rdf:resource="#CodeTracingItem"/>
+  <coversTopic rdf:resource="#Topic_WhileLoopsControl"/>
+  <hasDifficulty rdf:resource="#Intermediate"/>
+  <diagnosesMisconception rdf:resource="#Misconception_BreakVsContinue"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tracing continue in a Loop</hasTitle>
+  <hasCodeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">out = []
+i = 0
+while i &lt; 4:
+    i += 1
+    if i == 2:
+        continue
+    out.append(i)
+print(out)</hasCodeSnippet>
+  <hasPromptText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What list is printed?</hasPromptText>
+  <hasExpectedAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B</hasExpectedAnswer>
+  <hasCorrectExplanation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">'continue' skips out.append(i) only when i == 2, then resumes the while loop for i = 3 and i = 4, producing [1, 3, 4].</hasCorrectExplanation>
+  <hasOptionsJson rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[{"id": "A", "text": "[1]", "misconception_id": "Misconception_BreakVsContinue", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_BreakVsContinue"}, {"id": "B", "text": "[1, 3, 4]", "misconception_id": null, "misconception_iri": null}, {"id": "C", "text": "[1, 2, 3, 4]", "misconception_id": "Misconception_BreakVsContinue", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_BreakVsContinue"}, {"id": "D", "text": "[1, 2]", "misconception_id": "Misconception_BreakVsContinue", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_BreakVsContinue"}]</hasOptionsJson>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Item_While_3">
+  <rdf:type rdf:resource="#CodeTracingItem"/>
+  <coversTopic rdf:resource="#Topic_WhileLoopsControl"/>
+  <hasDifficulty rdf:resource="#Intermediate"/>
+  <diagnosesMisconception rdf:resource="#Misconception_InfiniteWhileNoUpdate"/>
+  <diagnosesMisconception rdf:resource="#Misconception_BreakVsContinue"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tracing break Termination</hasTitle>
+  <hasCodeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">out = []
+for x in [10, 20, 30, 40]:
+    if x == 30:
+        break
+    out.append(x)
+print(out)</hasCodeSnippet>
+  <hasPromptText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What is printed?</hasPromptText>
+  <hasExpectedAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A</hasExpectedAnswer>
+  <hasCorrectExplanation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10 and 20 are appended; when x == 30, 'break' immediately exits the loop before appending 30 or visiting 40.</hasCorrectExplanation>
+  <hasOptionsJson rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[{"id": "A", "text": "[10, 20]", "misconception_id": null, "misconception_iri": null}, {"id": "B", "text": "[10, 20, 40]", "misconception_id": "Misconception_BreakVsContinue", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_BreakVsContinue"}, {"id": "C", "text": "[10, 20, 30]", "misconception_id": "Misconception_BreakVsContinue", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_BreakVsContinue"}, {"id": "D", "text": "[10, 20, 30, 40]", "misconception_id": "Misconception_InfiniteWhileNoUpdate", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_InfiniteWhileNoUpdate"}]</hasOptionsJson>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Item_Func_1">
+  <rdf:type rdf:resource="#BugDiagnosisItem"/>
+  <coversTopic rdf:resource="#Topic_FunctionDefinitions"/>
+  <hasDifficulty rdf:resource="#Intermediate"/>
+  <diagnosesMisconception rdf:resource="#Misconception_ReturnVsPrint"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">print() Instead of return Value</hasTitle>
+  <hasCodeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">def double(n):
+    print(n * 2)
+
+result = double(5)
+print('Result:', result)</hasCodeSnippet>
+  <hasPromptText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What are the two lines printed?</hasPromptText>
+  <hasExpectedAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C</hasExpectedAnswer>
+  <hasCorrectExplanation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">double(5) prints 10 inside the function, but lacks a 'return' statement so it returns None. Thus 'Result: None' is printed second.</hasCorrectExplanation>
+  <hasOptionsJson rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[{"id": "A", "text": "10 then Result: 10", "misconception_id": "Misconception_ReturnVsPrint", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_ReturnVsPrint"}, {"id": "B", "text": "Only Result: 10", "misconception_id": "Misconception_ReturnVsPrint", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_ReturnVsPrint"}, {"id": "C", "text": "10 then Result: None", "misconception_id": null, "misconception_iri": null}, {"id": "D", "text": "TypeError on assignment", "misconception_id": "Misconception_ReturnVsPrint", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_ReturnVsPrint"}]</hasOptionsJson>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Item_Func_2">
+  <rdf:type rdf:resource="#CodeTracingItem"/>
+  <coversTopic rdf:resource="#Topic_FunctionDefinitions"/>
+  <hasDifficulty rdf:resource="#Intermediate"/>
+  <diagnosesMisconception rdf:resource="#Misconception_EarlyReturnUnreachable"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Early return Exits Function</hasTitle>
+  <hasCodeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">def check(n):
+    if n &gt; 0:
+        return 'Positive'
+    return 'Non-positive'
+    print('Finished')
+
+print(check(4))</hasCodeSnippet>
+  <hasPromptText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What is printed when check(4) is called?</hasPromptText>
+  <hasExpectedAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A</hasExpectedAnswer>
+  <hasCorrectExplanation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">When n = 4, 'return "Positive"' executes immediately, exiting check(). Neither the second return nor print('Finished') runs.</hasCorrectExplanation>
+  <hasOptionsJson rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[{"id": "A", "text": "Positive", "misconception_id": null, "misconception_iri": null}, {"id": "B", "text": "Positive then Finished", "misconception_id": "Misconception_EarlyReturnUnreachable", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_EarlyReturnUnreachable"}, {"id": "C", "text": "Non-positive", "misconception_id": "Misconception_EarlyReturnUnreachable", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_EarlyReturnUnreachable"}, {"id": "D", "text": "Finished then Positive", "misconception_id": "Misconception_EarlyReturnUnreachable", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_EarlyReturnUnreachable"}]</hasOptionsJson>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Item_Func_3">
+  <rdf:type rdf:resource="#ConceptCheckItem"/>
+  <coversTopic rdf:resource="#Topic_FunctionDefinitions"/>
+  <hasDifficulty rdf:resource="#Intermediate"/>
+  <diagnosesMisconception rdf:resource="#Misconception_EarlyReturnUnreachable"/>
+  <diagnosesMisconception rdf:resource="#Misconception_ReturnVsPrint"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Combining Returned Function Values</hasTitle>
+  <hasCodeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">def add(a, b=3):
+    return a + b
+
+print(add(4) + add(2, 5))</hasCodeSnippet>
+  <hasPromptText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What integer does this expression print?</hasPromptText>
+  <hasExpectedAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B</hasExpectedAnswer>
+  <hasCorrectExplanation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">add(4) uses default b=3 to return 7; add(2, 5) overrides b=5 to return 7. 7 + 7 = 14.</hasCorrectExplanation>
+  <hasOptionsJson rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[{"id": "A", "text": "None", "misconception_id": "Misconception_ReturnVsPrint", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_ReturnVsPrint"}, {"id": "B", "text": "14", "misconception_id": null, "misconception_iri": null}, {"id": "C", "text": "12", "misconception_id": "Misconception_EarlyReturnUnreachable", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_EarlyReturnUnreachable"}, {"id": "D", "text": "9", "misconception_id": "Misconception_EarlyReturnUnreachable", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_EarlyReturnUnreachable"}]</hasOptionsJson>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Item_Scope_1">
+  <rdf:type rdf:resource="#BugDiagnosisItem"/>
+  <coversTopic rdf:resource="#Topic_ScopeAndRecursion"/>
+  <hasDifficulty rdf:resource="#Advanced"/>
+  <diagnosesMisconception rdf:resource="#Misconception_LocalScopeLeak"/>
+  <rdf:type rdf:resource="#AdvancedDiagnosticItem"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Local vs Global Variable Binding</hasTitle>
+  <hasCodeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = 10
+def update():
+    x = 25
+    return x
+
+update()
+print(x)</hasCodeSnippet>
+  <hasPromptText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What value of x is printed at the module level?</hasPromptText>
+  <hasExpectedAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A</hasExpectedAnswer>
+  <hasCorrectExplanation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Assigning 'x = 25' inside update() creates a local variable x without modifying the global x (which remains 10).</hasCorrectExplanation>
+  <hasOptionsJson rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[{"id": "A", "text": "10", "misconception_id": null, "misconception_iri": null}, {"id": "B", "text": "25", "misconception_id": "Misconception_LocalScopeLeak", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_LocalScopeLeak"}, {"id": "C", "text": "UnboundLocalError", "misconception_id": "Misconception_LocalScopeLeak", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_LocalScopeLeak"}, {"id": "D", "text": "None", "misconception_id": "Misconception_ReturnVsPrint", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_ReturnVsPrint"}]</hasOptionsJson>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Item_Scope_2">
+  <rdf:type rdf:resource="#BugDiagnosisItem"/>
+  <coversTopic rdf:resource="#Topic_ScopeAndRecursion"/>
+  <hasDifficulty rdf:resource="#Advanced"/>
+  <diagnosesMisconception rdf:resource="#Misconception_MissingBaseCaseOrDefault"/>
+  <rdf:type rdf:resource="#AdvancedDiagnosticItem"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mutable Default Argument Persistence</hasTitle>
+  <hasCodeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">def add_item(val, bucket=[]):
+    bucket.append(val)
+    return bucket
+
+print(add_item(1))
+print(add_item(2))</hasCodeSnippet>
+  <hasPromptText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What does the SECOND print(add_item(2)) output?</hasPromptText>
+  <hasExpectedAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C</hasExpectedAnswer>
+  <hasCorrectExplanation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Default mutable list 'bucket=[]' is created once at def time and shared across calls, so the second call appends 2 to [1], yielding [1, 2].</hasCorrectExplanation>
+  <hasOptionsJson rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[{"id": "A", "text": "[2]", "misconception_id": "Misconception_MissingBaseCaseOrDefault", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_MissingBaseCaseOrDefault"}, {"id": "B", "text": "[1]", "misconception_id": "Misconception_MissingBaseCaseOrDefault", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_MissingBaseCaseOrDefault"}, {"id": "C", "text": "[1, 2]", "misconception_id": null, "misconception_iri": null}, {"id": "D", "text": "NameError", "misconception_id": "Misconception_LocalScopeLeak", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_LocalScopeLeak"}]</hasOptionsJson>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Item_Scope_3">
+  <rdf:type rdf:resource="#CodeTracingItem"/>
+  <coversTopic rdf:resource="#Topic_ScopeAndRecursion"/>
+  <hasDifficulty rdf:resource="#Advanced"/>
+  <diagnosesMisconception rdf:resource="#Misconception_MissingBaseCaseOrDefault"/>
+  <diagnosesMisconception rdf:resource="#Misconception_EarlyReturnUnreachable"/>
+  <rdf:type rdf:resource="#AdvancedDiagnosticItem"/>
+  <hasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Recursive Function Base Case Trace</hasTitle>
+  <hasCodeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">def sum_down(n):
+    if n &lt;= 1:
+        return 1
+    return n + sum_down(n - 1)
+
+print(sum_down(4))</hasCodeSnippet>
+  <hasPromptText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What value does sum_down(4) return and print?</hasPromptText>
+  <hasExpectedAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B</hasExpectedAnswer>
+  <hasCorrectExplanation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sum_down(4) = 4 + sum_down(3) = 4 + 3 + sum_down(2) = 4 + 3 + 2 + 1 = 10.</hasCorrectExplanation>
+  <hasOptionsJson rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[{"id": "A", "text": "9", "misconception_id": "Misconception_MissingBaseCaseOrDefault", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_MissingBaseCaseOrDefault"}, {"id": "B", "text": "10", "misconception_id": null, "misconception_iri": null}, {"id": "C", "text": "RecursionError (infinite recursion)", "misconception_id": "Misconception_MissingBaseCaseOrDefault", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_MissingBaseCaseOrDefault"}, {"id": "D", "text": "4", "misconception_id": "Misconception_EarlyReturnUnreachable", "misconception_iri": "http://yorksj.ac.uk/com7032m/python-its-ontology.owl#Misconception_EarlyReturnUnreachable"}]</hasOptionsJson>
+</owl:NamedIndividual>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#RemedialPathway"/>
+    <rdf:Description rdf:about="#StandardPathway"/>
+    <rdf:Description rdf:about="#AcceleratedPathway"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#CodeTracingItem"/>
+    <rdf:Description rdf:about="#BugDiagnosisItem"/>
+    <rdf:Description rdf:about="#ConceptCheckItem"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#ConceptualHintStrategy"/>
+    <rdf:Description rdf:about="#TraceHintStrategy"/>
+    <rdf:Description rdf:about="#WorkedExampleHintStrategy"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#SyntaxMisconception"/>
+    <rdf:Description rdf:about="#LogicMisconception"/>
+    <rdf:Description rdf:about="#BoundaryMisconception"/>
+    <rdf:Description rdf:about="#ScopeMisconception"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#BeginnerLevel"/>
+    <rdf:Description rdf:about="#IntermediateLevel"/>
+    <rdf:Description rdf:about="#AdvancedLevel"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#BranchingConstruct"/>
+    <rdf:Description rdf:about="#IterationConstruct"/>
+    <rdf:Description rdf:about="#FunctionConstruct"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#ConditionalTopic"/>
+    <rdf:Description rdf:about="#LoopTopic"/>
+    <rdf:Description rdf:about="#FunctionTopic"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+
+</rdf:RDF>
